@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ✨</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(ellipse at top,#172a55 0%,#080d24 55%,#02040d 100%);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.card{position:relative;z-index:1;width:min(760px,100%);padding:35px 22px 30px;
+  border:1px solid rgba(255,215,100,.35);border-radius:25px;
+  background:rgba(5,10,28,.66);box-shadow:0 0 45px rgba(255,180,35,.14);
+  backdrop-filter:blur(5px)}
+.crown{font-size:45px;animation:float 2.5s ease-in-out infinite}
+.small{letter-spacing:7px;text-transform:uppercase;color:#f6d77a;font-size:14px}
+h1{margin:12px 0;font-size:clamp(42px,9vw,86px);line-height:1.08;
+  font-family:Georgia,serif;font-style:italic;
+  background:linear-gradient(#fff8ce,#ffd34d,#ff9b16);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 15px rgba(255,190,50,.3))}
+.year{font-size:clamp(35px,7vw,60px);font-weight:bold;color:#fff;
+  text-shadow:0 0 20px #f6b932;letter-spacing:5px}
+p{font-size:clamp(16px,3vw,20px);line-height:1.7;color:#e8edff;max-width:590px;margin:20px auto}
+.ribbon{display:inline-block;margin:14px 0;padding:12px 30px;background:linear-gradient(90deg,#a96810,#ffe18a,#b77716);
+  color:#231500;font-family:Georgia,serif;font-size:clamp(20px,4vw,30px);font-weight:bold;border-radius:8px}
+button{margin-top:18px;padding:14px 25px;border:1px solid #ffd65e;border-radius:30px;
+  color:#ffe58b;background:#151a32;font-size:16px;cursor:pointer;transition:.25s}
+button:hover{transform:scale(1.05);background:#302447;box-shadow:0 0 20px #f4b832}
+#wish{display:none;margin:22px auto 0;color:#ffe9a8;font-size:20px;line-height:1.6;animation:fade .8s}
+.footer{margin-top:25px;font-size:13px;color:#aeb8d9}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main class="card">
+  <div class="crown">👑</div>
+  <div class="small">A fresh beginning • A beautiful new chapter</div>
+  <h1>Happy<br>New Year</h1>
+  <div class="year">2027 ✨</div>
+  <p>May this New Year bring new opportunities, endless happiness, success and beautiful memories into your life. Keep smiling, keep shining and never stop dreaming!</p>
+  <div class="ribbon">Welcome 2027 ♡</div><br>
+  <button onclick="showWish()">✨ Tap for a Special Surprise ✨</button>
+  <div id="wish">You deserve all the happiness in the world! ❤️<br>May every day of 2027 give you a reason to smile.<br><b>Happy New Year! 🎉</b></div>
+  <div class="footer">Made with ❤️ and lots of best wishes</div>
+</main>
+<script>
+function showWish(){
+  const w=document.getElementById('wish');
+  w.style.display='block';
+  document.querySelector('button').textContent='💖 A wish just for you 💖';
+}
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+function burst(x,y){
+  const colors=['#ffd45c','#ff5ca8','#6edbff','#ffffff','#c58cff'];
+  for(let i=0;i<75;i++){
+    const a=Math.PI*2*i/75, speed=Math.random()*3.5+1;
+    particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+      life:70+Math.random()*30,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*2+1});
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  if(Math.random()<.035)burst(Math.random()*W,Math.random()*H*.55);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/100);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
